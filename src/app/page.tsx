@@ -1,4 +1,5 @@
 import CopyEmail from "@/components/CopyEmail";
+import HomeAI from "@/components/HomeAI";
 import JarvisRoutes from "@/components/JarvisRoutes";
 import Stack from "@/components/Stack";
 import { EMAIL, JOBS, LEARNING, LINKS, MORE_WORK } from "@/components/content";
@@ -17,7 +18,9 @@ export default function Home() {
         <Stack />
 
         <div className="page">
-          <section id="work" className="jarvis">
+          <HomeAI />
+
+          <section className="jarvis">
             <div className="intro">
               <h2>Jarvis</h2>
               <p className="lead">
@@ -39,7 +42,7 @@ export default function Home() {
             <JarvisRoutes />
           </section>
 
-          <section className="pair" aria-label="More projects">
+          <section className="projects" aria-label="More projects">
             <article>
               <h3>WorkSync</h3>
               <p>

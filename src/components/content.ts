@@ -14,20 +14,20 @@ export const LAYERS: Layer[] = [
     id: "agents",
     name: "Agents",
     text: "I build systems where several agents share the work: one plans, others research, one writes the answer. Their order is fixed, their limits are written down, and high-stakes steps wait for a person.",
-    tools: ["Google ADK", "LangChain", "MCP", "Agent2Agent", "Gemini"],
+    tools: ["LangGraph", "Google ADK", "LangChain", "MCP", "Agent2Agent"],
   },
   {
     id: "memory",
     name: "Memory",
     text: "Good answers need the right context. My agents search a vector index for trusted documents, remember what matters about each user, and see only the memory they are allowed to.",
-    tools: ["RAG", "Pinecone", "Embeddings", "Semantic search"],
+    tools: ["RAG", "Pinecone", "pgvector", "Embeddings", "Semantic search"],
   },
   {
     id: "models",
     name: "Models",
     text: "At work I trained classifiers that warn when a project is heading for trouble, with 91% precision and fewer false alarms.",
     figure: "Accuracy rose from 82% to 96%. Training time fell from 4 hours to 1.5.",
-    tools: ["Python", "XGBoost", "LightGBM", "Feature engineering", "Cross-validation"],
+    tools: ["XGBoost", "LightGBM", "Local LLMs with Ollama", "Feature engineering", "Python"],
   },
   {
     id: "interface",
@@ -130,4 +130,18 @@ export const LEARNING = [
   { name: "Agentic AI and Gen AI", detail: "Digital credentials" },
   { name: "Data Science for Engineers", detail: "NPTEL" },
   { name: "Enterprise Linux Fundamentals", detail: "Red Hat" },
+];
+
+/** Rules from app/memory/policy.py in github.com/kraj2503/local-ai-server. */
+export const MEMORY_CHECKS = [
+  { said: "I prefer short answers", verdict: "Saved", why: "An ordinary, lasting preference. It is kept for later chats." },
+  { said: "My salary went up", verdict: "Asks you first", why: "Money is sensitive, so the memory waits until you approve or reject it." },
+  { said: "My password: tulip-42", verdict: "Never stored", why: "It looks like a credential, so it is blocked before it reaches memory." },
+  { said: "Remind me tomorrow at 9", verdict: "Not a memory", why: "It is a one-time action, so it belongs with reminders." },
+];
+
+export const HOME_AI = [
+  { name: "Acts with limits", text: "A LangGraph agent picks from a set of tools and stops after a fixed number of calls. If it gets stuck, it answers from what it has and says what is uncertain." },
+  { name: "Runs the house", text: "It can find smart devices, check their status and control them. This part is still growing." },
+  { name: "Makes videos", text: "Give it a script and it plans the shots, voices the characters, adds captions and renders a short cartoon." },
 ];
